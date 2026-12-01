@@ -1,50 +1,87 @@
-# deck-kit: a web slide kit built for giving talks on stage
+# deck-kit
 
 [中文](README.md)
 
-A lawyer's own slide system for giving talks. Plugging into a projector, playing a video, using a two-button clicker, losing Wi-Fi: each of these broke at least once on stage, and each is now handled and covered by an automated test.
+Web slides for teaching, pitching and giving talks. Tell an AI assistant (such as Claude Code) what you want to say and it builds the deck; the things that tend to go wrong on stage (projector, video, clicker, no Wi-Fi) are already taken care of.
 
-Built on top of [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) by 歸藏 (Swiss-style template and presenter mode). deck-kit adds presenter-controlled video, audio output selection, light/dark alternating layouts, a live background, and a Playwright test suite. Use it as a Claude Code (or other agent) skill, or call it from Python directly.
+![Cover example](docs/showcase/01-cover.jpg)
 
-![Showcase](docs/showcase/01-cover.jpg)
+## What it fixes
 
-![Presenter remote](docs/showcase/presenter-remote.gif)
+**Playing video**
 
-More screenshots in [docs/showcase/](docs/showcase/). They come from the author's December 2026 talk using the `graphite-lime` theme; the author's logo has been replaced by the default square.
+![Presenter view remote-controls the video on the projector](docs/showcase/presenter-remote.gif)
 
-## Stage problems → what deck-kit does
+*Left: the presenter view on your laptop. Right: what the audience sees on the projector.*
 
-| On stage | deck-kit |
+- **You press play on your screen and nothing happens on the big screen**, so you end up dragging a video player over. → The presenter view is a remote: one click on the clicker and the video plays full-screen on the projector; pause, skip and exit from your side.
+- **Both screens play at once and you get an echo.** → Only the big screen makes sound; your side shows a small silent preview that follows along.
+- **Facing the audience, you can't tell where the video is.** → A large status line on your screen: playing, current time, finished or not.
+- **Browsers won't let a page go full-screen or play sound on its own.** → The audience window opens with "click here to go full-screen"; one click solves both. If you forget, your screen warns you beforehand.
+
+**Sound, clicker, network**
+
+- **Sound comes out of the laptop instead of the projector or venue speakers.** → Pick the output device right in the presenter view, with a test tone; it remembers the device next time.
+- **The clicker only has "previous" and "next".** → On a video slide, press once to play and once more after it ends to move on; extra presses during playback don't skip ahead or get stuck.
+- **Flaky or no venue Wi-Fi.** → Fonts and animations are stored locally; copy the folder to a USB stick and it plays offline.
+
+**Live web demos**
+
+![A web demo embedded in the deck](docs/showcase/09-demo.jpg)
+
+- **Switching out of the slides to click through a website mid-talk is clumsy.** → The page becomes a slide; each clicker press advances one step, and at the end it hands back to the slides. What you click on your screen is mirrored on the big screen.
+
+**Looking monotonous**
+
+| | |
 |---|---|
-| With an extended display, pressing play in the presenter view did nothing on the projector | The presenter window is a **remote**: → or Space plays the video full-window on the audience screen; Space pauses, Shift+←/→ seeks 10 s, Esc returns to the slide |
-| Both windows played the video, causing echo | **Only the audience window makes sound.** The presenter side never plays; it shows frame-accurate thumbnails |
-| Couldn't see playback status while facing the audience | Large status bar under the presenter preview: playing / paused / ended, time, draggable progress, fullscreen state |
-| Browsers block cross-window fullscreen and unmuted autoplay | The audience window opens with a "click here to go fullscreen" gate: one click unlocks both; the presenter is warned if it hasn't been clicked |
-| Clicker has only two buttons | Press once to play, once more after it ends to advance; extra presses during playback are ignored; never gets stuck |
-| Sound came out of the laptop, not the venue speakers | Pick the output device and play a test tone from the presenter view (requires opening via the local server) |
-| Every slide looked the same: white background, text | Light/dark alternation, a dozen layouts, screenshot frames, line figures, highlighter, step reveals, live background |
-| Unreliable venue Wi-Fi | Fonts and the animation library are local; tested with zero external requests |
-| Live web demo inside the deck | Embed a page as a slide; the clicker steps through it and hands control back at either end; presenter clicks are mirrored to the audience screen |
+| ![Video slide](docs/showcase/02-video.jpg) | ![Categories and base](docs/showcase/03-tabs.jpg) |
+| ![Pipeline](docs/showcase/04-pipeline.jpg) | ![Two panels](docs/showcase/05-duo.jpg) |
+| ![Light/dark split](docs/showcase/06-split.jpg) | ![Comparison](docs/showcase/07-versus.jpg) |
+| ![Quote](docs/showcase/08-quote.jpg) | ![Live background](docs/showcase/live-background.gif) |
 
-## Quick start
+- **White background, black text, every slide the same.** → Dark and light slides alternate, a dozen layouts, highlighter marks, content that appears one layer per click, and a slowly drifting character background that parts around the mouse (one key turns it off).
 
-Requires Python 3.8+ and Node.js 18+.
+## Compared with other options
+
+- **vs. PowerPoint / Keynote**: it's just a web page, so there's nothing to install and it plays on Mac or Windows; you can embed a clickable web demo right in the deck and pick the sound output from the presenter view.
+- **vs. other web slide kits**: built around real stage conditions (projector, clicker, offline), with automated checks you can run after every change.
+- **No manual layout**: describe the content; the AI handles layout, colors and motion using the built-in rules.
+- **One folder to carry**: no install, no login, no internet; any computer with Chrome can play it.
+- **Free and open source.**
+
+## How to use
+
+### Let an AI assistant build it
+
+Install once in a terminal (Claude Code as an example):
 
 ```sh
-npm install && npx playwright install chromium
-python3 examples/basic/build_deck.py                 # → examples/basic/index.html
-node tools/verify.cjs examples/basic/index.html --headless
-node tools/verify.cjs examples/basic/index.html --headless --http
+git clone https://github.com/leo123-tto/deck-kit ~/.claude/skills/deck-kit
 ```
 
-Open `index.html` directly, or double-click `开讲.command` (macOS; elsewhere run `python3 _tools/serve.py .` in the deck folder) to serve it on localhost, which is what enables audio-output selection. Keys: ←/→ navigate, P presenter mode, S audio output, E toggle background, B blackout.
+Then just ask: "Use deck-kit to make a 20-minute talk about …, put this video on slide 2, and my QR code on the last slide." It produces a folder; double-click `index.html` to open it.
 
-Write your own deck by copying `examples/basic/`; layouts and helpers are documented in [SKILL.md](SKILL.md) (Chinese). Themes live in `themes/` (`neutral` default, `graphite-lime` example); pass `theme=`, `mark=` and `field_tokens=` to `kit.assemble`.
+### Before you go on stage
 
-## Limits
+1. **Connect the projector and set displays to "extend"** (not mirror). Open the deck by double-clicking `开讲.command` in the deck folder (Mac; double-clicking `index.html` also works, but then you can't choose the sound output).
+2. **Press P on your laptop**: this window becomes the presenter view and an audience window pops up.
+3. **Drag the audience window onto the projector screen and click it once**; it fills the screen.
+4. **Click "声音" (Sound) at the top, pick the projector or venue speakers, and click "试音" (Test)**; two beeps means it works.
+5. **When the top bar reads "投屏 · 已全屏，有声" (audience full-screen, sound ready), start talking.** From then on just use the clicker.
 
-Tested on Chromium/Chrome only. Verified on a real external monitor (2026-12-01, DisplayPort: audience window fills the screen, clicker works, audio routed to the monitor); a venue projector is still to be tested. Automated tests can't make a real window fill a physical screen, so walk through the five steps in the Chinese README before going on stage. The upstream template is vendored unmodified at commit `93d21bf`; set `GUIZANG_PPT_SKILL_DIR` or `DECKKIT_TEMPLATE` to use your own copy.
+Keys: ← → change slides, Space pauses video, Esc closes video, B blacks out the screen, E turns off the background animation.
 
-## License
+> Tested in Chrome, and on a Mac connected to an external monitor; testing on a venue projector is still to come. At the venue, flip to a dark slide first to check projector brightness.
 
-AGPL-3.0, same as upstream. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Generated `index.html` files contain upstream template code and are distributed under AGPL-3.0 as well.
+## Customizing
+
+Changing styles, making your own color theme, writing build scripts, running the automated checks: see the [developer notes](docs/developer.md) (Chinese) and [SKILL.md](SKILL.md). Changes are logged in [CHANGELOG](CHANGELOG.md).
+
+## Credits and license
+
+Built on [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) by 歸藏: the Swiss-style template and presenter mode come from it; deck-kit adds video remote control, sound output, layouts, the live background and automated checks. Thanks to 歸藏.
+
+Licensed under AGPL-3.0, same as upstream; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Generated deck files contain upstream template code and are distributed under AGPL-3.0 as well, with attribution in the file header. To share just the content, export a PDF. Fonts Inter and JetBrains Mono are OFL-licensed; the Motion animation library is MIT-licensed.
+
+Showcase screenshots are from the author's December 2026 talk.
