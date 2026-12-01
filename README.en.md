@@ -6,41 +6,42 @@ Web slides for teaching, pitching and giving talks. Tell an AI assistant (such a
 
 ![Cover example](docs/showcase/01-cover.jpg)
 
-## What it fixes
+## What it does
 
-**Playing video**
+### Control the video on the big screen from your own laptop
 
-![Presenter view remote-controls the video on the projector](docs/showcase/presenter-remote.gif)
+![Presenter window remote-controlling the video on the projector](docs/showcase/presenter-remote.gif)
 
 *Left: the presenter view on your laptop. Right: what the audience sees on the projector.*
 
-- **You press play on your screen and nothing happens on the big screen**, so you end up dragging a video player over. → The presenter view is a remote: one click on the clicker and the video plays full-screen on the projector; pause, skip and exit from your side.
-- **Both screens play at once and you get an echo.** → Only the big screen makes sound; your side shows a small silent preview that follows along.
-- **Facing the audience, you can't tell where the video is.** → A large status line on your screen: playing, current time, finished or not.
-- **Browsers won't let a page go full-screen or play sound on its own.** → The audience window opens with "click here to go full-screen"; one click solves both. If you forget, your screen warns you beforehand.
+- Play, pause, seek and exit from your own laptop while the video plays full-window on the big screen. No more opening a separate player and dragging it across.
+- Only the big screen makes sound; your side shows a muted thumbnail that follows along, so there is no double audio or echo.
+- Your screen shows the video status in large type: playing or paused, the current time, whether it has finished. You know where you are even with your back to the screen.
+- When the audience window opens it asks for one click to go full screen; that click also clears the browser's full-screen and autoplay-sound limits. Forget it, and your side warns you in advance.
 
-**Sound, clicker, network**
+### Pick the audio output, use a two-button clicker, work offline
 
-- **Sound comes out of the laptop instead of the projector or venue speakers.** → Pick the output device right in the presenter view, with a test tone; it remembers the device next time.
-- **The clicker only has "previous" and "next".** → On a video slide, press once to play and once more after it ends to move on; extra presses during playback don't skip ahead or get stuck.
-- **Flaky or no venue Wi-Fi.** → Fonts and animations are stored locally; copy the folder to a USB stick and it plays offline.
+- Choose which device plays sound (projector, monitor, venue speakers) right in the presenter view, with a test tone. It remembers the choice for next time. No digging through system settings.
+- A clicker with only "previous" and "next" is enough: on a video slide, press once to play, press again after it ends to move on. Extra presses during playback never skip a slide.
+- Fonts and animation libraries are bundled, so the folder runs from a USB stick with no network.
 
-**Live web demos**
+### Embed a live web demo as a slide
 
 ![A web demo embedded in the deck](docs/showcase/09-demo.jpg)
 
-- **Switching out of the slides to click through a website mid-talk is clumsy.** → The page becomes a slide; each clicker press advances one step, and at the end it hands back to the slides. What you click on your screen is mirrored on the big screen.
+- The demo page becomes one slide: each clicker press steps through it, and it returns to the deck at the end. Click on your own screen and the big screen follows. No switching windows mid-talk.
 
-**Looking monotonous**
+### Looks good, not monotonous
 
 | | |
 |---|---|
-| ![Video slide](docs/showcase/02-video.jpg) | ![Categories and base](docs/showcase/03-tabs.jpg) |
-| ![Pipeline](docs/showcase/04-pipeline.jpg) | ![Two panels](docs/showcase/05-duo.jpg) |
-| ![Light/dark split](docs/showcase/06-split.jpg) | ![Comparison](docs/showcase/07-versus.jpg) |
+| ![Video slide](docs/showcase/02-video.jpg) | ![Tabs and base](docs/showcase/03-tabs.jpg) |
+| ![Pipeline](docs/showcase/04-pipeline.jpg) | ![Two blocks](docs/showcase/05-duo.jpg) |
+| ![Light and dark split](docs/showcase/06-split.jpg) | ![Comparison](docs/showcase/07-versus.jpg) |
 | ![Quote](docs/showcase/08-quote.jpg) | ![Live background](docs/showcase/live-background.gif) |
 
-- **White background, black text, every slide the same.** → Dark and light slides alternate, a dozen layouts, highlighter marks, content that appears one layer per click, and a slowly drifting character background that parts around the mouse (one key turns it off).
+- Dark and light slides alternate, a dozen-plus layouts, highlighter emphasis, and content that can build one layer per click.
+- A slowly drifting character field in the background that parts around the mouse; press E to turn it off.
 
 ## Compared with other options
 
