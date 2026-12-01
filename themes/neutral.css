@@ -1,0 +1,31 @@
+/* deck-kit 主题 · neutral（默认）：石板灰 + 琥珀。
+   一个主题只定义 :root 上的 --kp-* 令牌，版式和动效都在 css/deck.css，换主题不用动别的。
+   自己做一套：复制本文件改色值，build 时 kit.assemble(..., theme="路径/你的.css")。
+   约束（投影后排看得清）：深色页正文对底 ≥ 7:1，浅色页 ≥ 7:1；强调色只做色块、方点、荧光笔，浅底上不拿它写小字。 */
+:root{
+  /* 浅色页 */
+  --kp-light-bg:#f7f7f5; --kp-light-bg-rgb:247,247,245;
+  --kp-light-card:#ececea; --kp-light-line:#dddddb; --kp-light-line2:#c8c8c4;
+  --kp-light-hi:#16181d; --kp-light-text:#30333a; --kp-light-mute:#6b6e76;
+  --kp-light-acc:#8a5a00;          /* 浅底上的强调字：深琥珀，不用亮色写字 */
+  --kp-light-pen:#ffd45c;          /* 浅底上的荧光笔 */
+  --kp-light-block:#16181d;        /* 浅色页上的重块（底座、书脊） */
+  /* 深色页 */
+  --kp-dark-bg:#16181d; --kp-dark-bg-rgb:22,24,29;
+  --kp-dark-card:#21242b; --kp-dark-line:#30343c; --kp-dark-line2:#42464f;
+  --kp-dark-hi:#eef0f3; --kp-dark-text:#c6c9cf; --kp-dark-mute:#8b9099;
+  --kp-dark-acc:#ffc23d;           /* 深底上的强调字 */
+  --kp-dark-pen:#6b4e00;           /* 深底上的荧光笔 */
+  --kp-dark-block:#000;
+  /* 强调色：色块、方点、进度条、播放键 */
+  --kp-accent:#ffc23d; --kp-accent-rgb:255,194,61;
+  --kp-accent-deep:#d99a00; --kp-accent-soft:#fff3d6; --kp-accent-line:#e6a91f;
+  --kp-on-accent:#16181d; --kp-on-accent-rgb:22,24,29;   /* 强调色块上的字 */
+  --kp-on-accent-text:#2c2208; --kp-on-accent-mute:#6b4e00;
+  --kp-paper:#ffffff;              /* 书页、二维码底 */
+  /* 字体：只写名字和回落链，不打包中文字体 */
+  --kp-head:"Inter","Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --kp-body:"Inter",-apple-system,"PingFang SC","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --kp-num:"Inter","Helvetica Neue",Arial,sans-serif;
+  --kp-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}

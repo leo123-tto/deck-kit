@@ -1,0 +1,16 @@
+{
+  "name": "deck-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "讲课 / 分享用的网页幻灯底版：演讲者模式遥控视频、深浅交替的版式、动态背景、断网可用（基于 guizang-ppt-skill）",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "example": "python3 examples/basic/build_deck.py",
+    "verify": "node tools/verify.cjs examples/basic/index.html --headless",
+    "verify:http": "node tools/verify.cjs examples/basic/index.html --headless --http",
+    "shots": "node tools/shots.cjs examples/basic/index.html examples/basic/_shots"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}

@@ -1,0 +1,38 @@
+deck-kit
+Copyright (C) 2026 刘成（Liu Cheng）
+
+本程序是自由软件：你可以按自由软件基金会发布的 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）再分发和修改它。
+本程序不附带任何担保。许可全文见 LICENSE。
+
+一、基于的上游项目
+  guizang-ppt-skill，作者 歸藏（op7418）
+  https://github.com/op7418/guizang-ppt-skill
+  许可：AGPL-3.0
+  随附文件：vendor/guizang-ppt-skill/template-swiss.html
+            取自上游 commit 93d21bf4a73a851907a6eb00acbf30618236667a（2026-10-30），未作任何修改；
+            许可原文 vendor/guizang-ppt-skill/LICENSE。
+  使用方式：kit.py 在生成时读取这个模板，保留它的版式系统、翻页和演讲者模式（观众窗口同步、讲稿备注、
+            计时、激光笔等），在模板头尾之间放入幻灯内容，并在其后注入 deck-kit 自己的样式和脚本。
+            生成的 index.html 因此包含上游代码，按 AGPL-3.0 分发，文件头部注明出处。
+
+二、deck-kit 在上游之外加的东西（kit.py、css/、js/、themes/、tools/、assets/demo-bridge.js、examples/）
+  - 演讲者窗口遥控投屏视频：只有投屏出声、全屏遮罩兼作声音授权、状态面板、翻页笔两键走完（js/video.js）
+  - 选择声音输出设备与试音、本地服务打开方式（js/audio.js、tools/serve.py）
+  - 两窗口通信、按键转发（js/core.js），分步出现（js/steps.js），入场动效（js/enter.js）
+  - 动态背景「字符场」，Canvas 2D 实现，未使用上游的背景代码（js/field.js）
+  - 内嵌互动网页的缩放、键盘交接与同步（js/demo.js、assets/demo-bridge.js）
+  - 主题令牌与版式（themes/、css/），断网处理（外链换成本地）
+  - 实测与出图脚本（tools/verify.cjs、shots.cjs、pdf_notes.cjs、perf.cjs、textdiff.cjs）
+
+三、随附的第三方资源
+  - Inter 字体（拉丁子集，woff2）— Copyright 2020 The Inter Project Authors — SIL Open Font License 1.1
+    许可：licenses/OFL-Inter.txt
+  - JetBrains Mono 字体（拉丁子集，woff2）— Copyright 2020 The JetBrains Mono Project Authors — SIL Open Font License 1.1
+    许可：licenses/OFL-JetBrainsMono.txt
+  - Motion 11.11.17（assets/motion.umd.js）— Copyright (c) 2018 Framer B.V. — MIT
+    许可：licenses/MIT-Motion.txt
+  生成时这些许可文件会一并拷到幻灯目录的 assets/licenses/。
+
+四、不在本仓库里的东西
+  - 不打包任何商业字体。主题里写到的兰亭黑、苹方、Avenir Next 等只是字体名字和回落链，用的是使用者本机已有的字体。
+  - 作者个人的标志、头像、二维码不在仓库里；docs/showcase/ 的截图中已替换为默认标志。

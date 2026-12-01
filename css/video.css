@@ -1,0 +1,73 @@
+/* deck-kit · video：铺满投屏的播放层、页面里的视频封面、投屏窗口的全屏遮罩、演讲者窗口的状态面板 */
+#kit-stage{position:fixed;inset:0;z-index:60;background:#000;display:none}
+#kit-stage.on{display:block}
+#kit-stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+body.ppt-presenter>#kit-stage{display:none!important}
+
+.kit-video{position:relative;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.kit-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.kit-video-play{position:absolute;left:50%;top:50%;width:min(8vw,14vh);height:min(8vw,14vh);transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--kp-accent);display:grid;place-items:center;transition:transform .25s ease,opacity .25s ease}
+.kit-video-play::after{content:"";margin-left:8%;border-style:solid;border-width:min(1.5vw,2.6vh) 0 min(1.5vw,2.6vh) min(2.5vw,4.4vh);border-color:transparent transparent transparent var(--kp-on-accent)}
+.kit-video:hover .kit-video-play{transform:translate(-50%,-50%) scale(1.06)}
+.kit-video-live .kit-video-play{opacity:0}
+body.ppt-preview .kit-video,body.ppt-audience .kit-video{cursor:inherit}
+
+#kit-gate{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:var(--kp-dark-bg);color:var(--kp-dark-hi);cursor:pointer;pointer-events:auto;
+  font-family:var(--kp-head)}
+#kit-gate::before{content:"";position:absolute;right:0;top:0;width:46vw;height:100vh;color:var(--kp-accent);opacity:.5;
+  background-image:radial-gradient(currentColor 1.6px,transparent 1.9px);background-size:3vw 3vw;
+  -webkit-mask-image:linear-gradient(to left,#000,transparent 85%);mask-image:linear-gradient(to left,#000,transparent 85%)}
+.kit-gate-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:3vh;text-align:center}
+.kit-gate-mark{width:5vh;height:5vh;background:var(--kp-accent)}
+.kit-gate-big{font-weight:600;font-size:min(7vw,12vh);line-height:1.1;letter-spacing:.01em;box-shadow:inset 0 -.36em 0 var(--kp-dark-pen);border-radius:3px 9px 4px 11px;padding:0 .12em}
+.kit-gate-sub{font-size:min(2.4vw,4.2vh);color:var(--kp-dark-mute)}
+body.kit-gate-on{cursor:default!important}
+
+/* 演讲者窗口：盖在「当前页」预览下沿的状态面板，站着也能一眼看清 */
+#ppt-presenter .ppt-stage-card{position:relative}
+#kit-vpanel{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;
+  background:rgba(16,18,22,.94);border-top:1px solid #2b2f37;backdrop-filter:blur(6px);font-family:Inter,"PingFang SC",sans-serif}
+#kit-vpanel[hidden]{display:none}
+#kit-vpanel .kv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#kit-vpanel .kv-state{font-weight:700;font-size:26px;line-height:1;padding:8px 14px;border-radius:8px;background:#2a2f37;color:#f5f6f7}
+#kit-vpanel[data-state="playing"] .kv-state{background:var(--kp-accent);color:var(--kp-on-accent)}
+#kit-vpanel[data-state="ended"] .kv-state{background:#f5f6f7;color:#121212}
+#kit-vpanel[data-state="blocked"] .kv-state,#kit-vpanel[data-state="error"] .kv-state,#kit-vpanel[data-state="offline"] .kv-state{background:#ff9e64;color:#121212}
+#kit-vpanel .kv-time{font:700 30px/1 "Avenir Next Condensed","DIN Alternate",Inter,sans-serif;font-variant-numeric:tabular-nums;color:#f5f6f7;letter-spacing:.02em}
+#kit-vpanel .kv-where{margin-left:auto;font-size:15px;color:#aeb4be}
+#kit-vpanel .kv-warn{margin-left:auto;font-weight:650;font-size:15px;color:#ff9e64}
+#kit-vpanel .kv-main{background:var(--kp-accent);border-color:var(--kp-accent);color:var(--kp-on-accent);min-width:150px}
+#kit-vpanel .kv-bar{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:5px;margin:2px 0;cursor:pointer;outline:0;
+  background:linear-gradient(to right,var(--kp-accent) var(--p,0%),#343943 var(--p,0%))}
+#kit-vpanel .kv-bar::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#f5f6f7;border:0}
+#kit-vpanel .kv-bar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f5f6f7;border:0}
+#kit-aud[data-state="blocked"]{color:#ffb98c;border-color:#7a4a2a}
+
+/* 声音输出：演讲者顶栏的一小块 + 面板（js/audio.js） */
+#kit-snd{cursor:pointer;font:inherit;white-space:nowrap}
+/* 顶栏多了两项状态，1440 宽的笔记本上要挤得下：都不折行，间距和字收一点 */
+#ppt-presenter .ppt-presenter-top{gap:14px;padding-left:20px;padding-right:20px}
+#ppt-presenter .ppt-presenter-top>.ppt-presenter-meta{gap:7px;flex:none}
+#ppt-presenter .ppt-presenter-top .ppt-sync,#ppt-presenter .ppt-presenter-top .ppt-ui-btn{white-space:nowrap;padding:7px 9px;font-size:13px;gap:6px}
+#kit-snd:hover{border-color:#525864}
+#kit-snd[data-state="blocked"]{color:#ffb98c;border-color:#7a4a2a}
+#kit-audio-panel{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:rgba(8,9,11,.62);font-family:Inter,"PingFang SC",sans-serif;cursor:default}
+#kit-audio-panel[hidden]{display:none}
+#kit-audio-panel .ka-box{width:min(560px,92vw);max-height:86vh;overflow:auto;background:#171a20;color:#f5f6f7;border:1px solid #2b2f37;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#kit-audio-panel .ka-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #292d34}
+#kit-audio-panel .ka-head b{font-size:19px;font-weight:650}
+#kit-audio-panel .ka-x,#kit-audio-panel .ka-btn{appearance:none;border:1px solid #3a3e48;background:#20242a;color:#f6f7f8;border-radius:8px;padding:9px 13px;font:600 14px/1 Inter,"PingFang SC",sans-serif;cursor:pointer}
+#kit-audio-panel .ka-main{background:var(--kp-accent);border-color:var(--kp-accent);color:var(--kp-on-accent);font-size:16px;padding:12px 18px}
+#kit-audio-panel .ka-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px}
+#kit-audio-panel .ka-note{margin:0;font-size:15px;line-height:1.65;color:#c9cdd4}
+#kit-audio-panel .ka-note b{color:#f5f6f7}
+#kit-audio-panel .ka-warn{color:#ffb98c}
+#kit-audio-panel .ka-ol{margin:4px 0 0;padding-left:22px;font-size:15px;line-height:1.7;color:#c9cdd4}
+#kit-audio-panel .ka-ol b{color:var(--kp-accent)}
+#kit-audio-panel .ka-dev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;appearance:none;border:1px solid #343943;background:#1b1e24;color:#f5f6f7;border-radius:10px;padding:14px 14px;font:600 17px/1.3 Inter,"PingFang SC",sans-serif;cursor:pointer}
+#kit-audio-panel .ka-dev i{width:14px;height:14px;border:2px solid #6b7280;flex:none}
+#kit-audio-panel .ka-dev.on{border-color:var(--kp-accent);background:#22252b}
+#kit-audio-panel .ka-dev.on i{background:var(--kp-accent);border-color:var(--kp-accent)}
+#kit-audio-panel .ka-foot{display:flex;align-items:center;gap:14px;padding:14px 18px 18px;border-top:1px solid #292d34}
+#kit-audio-panel .ka-msg{font-size:14px;line-height:1.55;color:#aeb4be}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>示例演示：一份讲稿的三次修改</title>
+<style>
+  /* 固定 1280×720 画布，幻灯会整体缩放它（js/demo.js）；内容全是虚构的示例 */
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#16181d;color:#eef0f3;
+    font:500 20px/1.5 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  .app{display:grid;grid-template-columns:300px 1fr;height:100%}
+  .rail{background:#1d2026;border-right:1px solid #30343c;padding:40px 28px;display:flex;flex-direction:column;gap:14px}
+  .rail h1{margin:0 0 18px;font-size:22px;color:#8b9099;font-weight:600;letter-spacing:.06em}
+  .rail button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:10px;color:#8b9099;font-size:20px}
+  .rail button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #42464f;font-size:15px}
+  .rail button.on{background:#262a31;color:#eef0f3}.rail button.on b{background:#ffc23d;border-color:#ffc23d;color:#16181d}
+  .rail button.done b{border-color:#ffc23d;color:#ffc23d}
+  .main{padding:56px 64px;display:flex;flex-direction:column;gap:26px}
+  .main h2{margin:0;font-size:40px;line-height:1.2}
+  .doc{flex:1;background:#fff;color:#16181d;border-radius:12px;padding:34px 40px;display:flex;flex-direction:column;gap:14px;font-size:24px}
+  .doc p{margin:0;transition:opacity .4s,background-color .4s}
+  .doc .cut{text-decoration:line-through;opacity:.35}
+  .doc .new{background:#fff3d6;box-shadow:inset 0 -.42em 0 #ffd45c}
+  .doc .hide{display:none}
+  .next{all:unset;cursor:pointer;align-self:flex-end;background:#ffc23d;color:#16181d;font-weight:700;padding:14px 26px;border-radius:10px}
+  .next[disabled]{opacity:.3;cursor:default}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail"><h1>一份讲稿的三次修改</h1></nav>
+  <main class="main">
+    <h2 id="title"></h2>
+    <div class="doc">
+      <p data-s="0" data-cut="1">各位好，今天我想跟大家分享一下我这几年在工作中的一些心得和体会。</p>
+      <p data-s="1" class="new hide">先看一个结果：同一份材料，从两天缩到两小时。</p>
+      <p data-s="0" data-cut="2">首先，我想先介绍一下背景，以及我们为什么要做这件事情。</p>
+      <p data-s="2" class="new hide">这件事难在哪？一句话：材料太杂。</p>
+      <p data-s="0" data-cut="3">其次，我们做了很多尝试，也走了不少弯路。</p>
+      <p data-s="3" class="new hide">今天只讲一件事：先把材料分清楚。</p>
+    </div>
+    <button class="next" id="next">下一步</button>
+  </main>
+</div>
+<script src="../assets/demo-bridge.js"></script>
+<script>
+  var STEPS = ['原稿：开场全是客套话', '第一次：先放结果', '第二次：说清难点', '第三次：只讲一件事'];
+  var rail = document.querySelector('.rail');
+  STEPS.forEach(function (t, i) { var b = document.createElement('button'); b.innerHTML = '<b>' + (i + 1) + '</b>' + t.split('：')[0];
+    b.onclick = function () { DeckDemo.go(i); }; rail.appendChild(b); });
+  document.getElementById('next').onclick = function () { DeckDemo.next(); };
+  DeckDemo.init({ steps: STEPS.length, show: function (i) {
+    document.getElementById('title').textContent = STEPS[i];
+    [].forEach.call(rail.querySelectorAll('button'), function (b, j) { b.className = j === i ? 'on' : j < i ? 'done' : ''; });
+    [].forEach.call(document.querySelectorAll('.doc p'), function (p) {
+      p.classList.toggle('hide', +p.dataset.s > i); p.classList.toggle('cut', p.dataset.cut != null && i >= +p.dataset.cut); });
+    document.getElementById('next').disabled = i === STEPS.length - 1;
+  } });
+</script>
+</body>
+</html>

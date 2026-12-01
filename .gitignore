@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.DS_Store
+# 生成物：每次 build 都会重出
+examples/*/index.html
+examples/*/assets/
+examples/*/_tools/
+examples/*/开讲.command
+examples/*/media/*_poster.jpg
+examples/*/_shots/

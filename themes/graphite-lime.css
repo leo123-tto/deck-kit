@@ -1,0 +1,28 @@
+/* deck-kit 主题 · graphite-lime（示例）：石墨荧绿。
+   作者自己讲课用的那套配色，只收色值和字体回落链，不带任何标志。怎么定出来的见 README「这套视觉是怎么定的」。
+   规矩：荧绿只用在四处——标志、荧光笔、方点、每页最多一块强调块；浅底上不用荧绿写字（对比度只有 1.28:1），浅底的强调字用橄榄绿。 */
+:root{
+  --kp-light-bg:#f6f6f3; --kp-light-bg-rgb:246,246,243;
+  --kp-light-card:#ecece8; --kp-light-line:#dcdcd6; --kp-light-line2:#c9c9c2;
+  --kp-light-hi:#141414; --kp-light-text:#333333; --kp-light-mute:#6f6f6a;
+  --kp-light-acc:#3f6212;          /* 橄榄绿 */
+  --kp-light-pen:#c6f36b;          /* 荧绿荧光笔 */
+  --kp-light-block:#141414;
+  --kp-light-dot:#b9b9b2;          /* 动态背景的方点（浅色页） */
+  --kp-dark-bg:#121212; --kp-dark-bg-rgb:18,18,18;
+  --kp-dark-card:#1e1e1e; --kp-dark-line:#2e2e2e; --kp-dark-line2:#3e3e3e;
+  --kp-dark-hi:#ebebe8; --kp-dark-text:#c9c9c4; --kp-dark-mute:#8a8a85;
+  --kp-dark-acc:#c6f36b;
+  --kp-dark-pen:#4d6b1c;           /* 深底上的荧光笔是墨绿 */
+  --kp-dark-block:#000;
+  --kp-accent:#c6f36b; --kp-accent-rgb:198,243,107;
+  --kp-accent-deep:#8cba46; --kp-accent-soft:#eef6dc; --kp-accent-line:#a9d255;
+  --kp-on-accent:#141414; --kp-on-accent-rgb:20,20,20;
+  --kp-on-accent-text:#1f2a0a; --kp-on-accent-mute:#3f6212;
+  --kp-paper:#ffffff;
+  /* 标题兰亭黑 600（Mac 自带），没有就依次回落到思源黑、Noto、苹方、微软雅黑 */
+  --kp-head:"Lantinghei SC","Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --kp-body:-apple-system,"PingFang SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --kp-num:"Avenir Next Condensed","Avenir Next","DIN Alternate","Arial Narrow",sans-serif;
+  --kp-en:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+}
