@@ -58,7 +58,7 @@ slides.append(slide("页面id", f"""
 连着两页不用同一个版式。通用零件：`k-card`、`k-accent`（每页最多一块强调块）、`k-big`、`k-lead`、`k-body`、`k-mute`、`k-tag`、`k-kicker`、`k-title`。
 
 ## 讲稿备注
-`notes` 每条：`id`（= 页面 id）、`title`、`section`、`minutes`、`purpose`、`talk`（要讲的话，短句列表），可选 `transition`（带到下一页的话）、`delivery`（怎么讲）、`cue`（操作提示）、`fallback`（出状况怎么办）。演讲者视图里显示，`pdf_notes.cjs` 也用它。
+`notes` 每条：`id`（= 页面 id）、`title`、`section`、`minutes`、`purpose`、`talk`（要讲的话，短句列表，3–5 条）、`transition`（带到下一页的话，上游校验器要求必填），可选 `delivery`（怎么讲）、`cue`（操作提示）、`fallback`（出状况怎么办）。演讲者视图里显示，`pdf_notes.cjs` 也用它。
 
 ## 主题和标志
 `kit.assemble(slides, notes, out, title, theme="neutral", mark=None, field_tokens=None)`
