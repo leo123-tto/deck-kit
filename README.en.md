@@ -43,7 +43,7 @@ Write your own deck by copying `examples/basic/`; layouts and helpers are docume
 
 ## Limits
 
-Tested on Chromium/Chrome only. Automated tests can't make a real window fill a physical projector; walk through the five steps in the Chinese README before going on stage. The upstream template is vendored unmodified at commit `93d21bf`; set `GUIZANG_PPT_SKILL_DIR` or `DECKKIT_TEMPLATE` to use your own copy.
+Tested on Chromium/Chrome only. Verified on a real external monitor (2026-12-01, DisplayPort: audience window fills the screen, clicker works, audio routed to the monitor); a venue projector is still to be tested. Automated tests can't make a real window fill a physical screen, so walk through the five steps in the Chinese README before going on stage. The upstream template is vendored unmodified at commit `93d21bf`; set `GUIZANG_PPT_SKILL_DIR` or `DECKKIT_TEMPLATE` to use your own copy.
 
 ## License
 

@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | ![封面](docs/showcase/01-cover.jpg) | ![视频页](docs/showcase/02-video.jpg) |
-| ![三级台阶](docs/showcase/03-path.jpg) | ![流水线](docs/showcase/04-pipeline.jpg) |
+| ![分类夹和底座](docs/showcase/03-tabs.jpg) | ![流水线](docs/showcase/04-pipeline.jpg) |
 | ![两块并排](docs/showcase/05-duo.jpg) | ![左浅右深](docs/showcase/06-split.jpg) |
 | ![对照](docs/showcase/07-versus.jpg) | ![金句](docs/showcase/08-quote.jpg) |
 
@@ -135,7 +135,7 @@ Agent 读 [SKILL.md](SKILL.md) 就知道什么时候用、怎么起一套、上�
 - **Playwright**：只有检查脚本用，生成和放映不需要。默认找仓库 `npm install` 装的那份，也可以设 `PLAYWRIGHT_DIR` 指到别处的 `node_modules/playwright`。
 - **ffmpeg**（可选）：有就自动给视频抽一帧当封面，没有就不要封面。
 - **浏览器**：只在 Chromium / Chrome 上实测过。现场请用 Chrome，Safari 没测。
-- **全屏**：自动化测试里浏览器只在页面层面进全屏，窗口不会真的铺满屏幕；接真投影的效果要自己上台前走一遍上面的五步。
+- **真机实测**：外接显示器已实测（2026-12-01，MacBook 接 DisplayPort 显示器：投屏窗口铺满、翻页笔可用、声音切到外接屏正常出声，见 CHANGELOG）；会场投影待补。自动化测试里浏览器只在页面层面进全屏，到会场仍请上台前走一遍上面的五步。
 - **本地服务**固定用 17865 端口：换端口等于换了一个「网站」，浏览器会重新问麦克风权限（只为读设备名字，不录音）、上次选的声音设备也要重选。
 
 ## 许可
